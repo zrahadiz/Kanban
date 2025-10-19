@@ -14,7 +14,7 @@ const Column = ({ droppableId, column, updateColumn }) => {
     const newTaskObj = {
       title: newTask,
       status: "todo",
-      deadline: new Date().toLocaleDateString("en-GB"), // or leave blank
+      deadline: new Date().toLocaleDateString("en-GB"),
     };
 
     updateColumn(droppableId, [...column.tasks, newTaskObj]);
@@ -44,7 +44,7 @@ const Column = ({ droppableId, column, updateColumn }) => {
             {...provided.droppableProps}
             ref={provided.innerRef}
             className={`min-h-[100px] max-h-[75vh] overflow-y-auto rounded-md p-2 transition-colors duration-200 ${
-              snapshot.isDraggingOver ? "bg-blue-50" : "bg-gray-50"
+              snapshot.isDraggingOver ? "bg-blue-50" : "bg-white"
             }`}
           >
             {column.tasks.map((task, index) => (

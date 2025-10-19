@@ -11,17 +11,19 @@ import Typography from "@mui/joy/Typography";
 // Local components
 import Column from "@/components/Column";
 
+import kanbanBG from "@/assets/images/kanbanBG.jpg";
+
 export default function Kanban() {
   const [columns, setColumns] = useState({
-    todo: {
-      name: "To Do",
+    backlog: {
+      name: "Backlog",
       tasks: [
         { title: "Buy groceries", status: "todo", deadline: "20-07-2025" },
         { title: "Finish report", status: "todo", deadline: "20-07-2025" },
       ],
     },
-    inProgress: {
-      name: "In Progress",
+    staging: {
+      name: "Staging",
       tasks: [
         {
           title: "Build Kanban app",
@@ -30,8 +32,12 @@ export default function Kanban() {
         },
       ],
     },
-    done: {
-      name: "Done",
+    onTesting: {
+      name: "On Testing",
+      tasks: [{ title: "Learn React", status: "done", deadline: "20-07-2025" }],
+    },
+    deployed: {
+      name: "Deployed",
       tasks: [{ title: "Learn React", status: "done", deadline: "20-07-2025" }],
     },
   });
@@ -63,6 +69,7 @@ export default function Kanban() {
   // Handle drag and drop logic
   const onDragEnd = (result) => {
     const { source, destination } = result;
+    console.log("Drag result:", result);
     if (!destination) return;
 
     // Same column reorder
@@ -82,11 +89,27 @@ export default function Kanban() {
       toTasks.splice(destination.index, 0, moved);
       updateColumn(source.droppableId, fromTasks);
       updateColumn(destination.droppableId, toTasks);
+
+      // ✅ 1. Use destination droppableId as the new status (more reliable)
+      // const updatedTask = {
+      //   ...moved,
+      //   status: destination.droppableId,
+      // };
+
+      // // ✅ 2. Insert the updated task into destination column
+      // toTasks.splice(destination.index, 0, updatedTask);
+
+      // // ✅ 3. Persist both updates properly
+      // setColumns((prev) => ({
+      //   ...prev,
+      //   [source.droppableId]: { ...fromColumn, tasks: fromTasks },
+      //   [destination.droppableId]: { ...toColumn, tasks: toTasks },
+      // }));
     }
   };
 
   return (
-    <div className="h-screen overflow-x-auto overflow-y-hidden scroll-smooth bg-gray-50">
+    <div className="h-screen overflow-x-auto overflow-y-hidden scroll-smooth bg-[url('@/assets/images/kanbanBG.jpg')] bg-cover bg-fixed p-6">
       <div className="flex space-x-6 p-6 min-w-max">
         <DragDropContext onDragEnd={onDragEnd}>
           {Object.entries(columns).map(([key, column]) => (
